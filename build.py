@@ -40,6 +40,7 @@ PAGES = {
             ('How long should I hold a plank?', 'As long as your back stays flat. For many beginners that is 20 to 30 seconds. Several short, clean sets beat one long, sagging one.'),
             ('Where should I put the phone?', 'On the floor between your hands, so you can read it without lifting your head.'),
             ('Why does my plank shake?', 'Your muscles are getting tired and hold less smoothly. A little shaking is normal. Stop when your hips drop or your lower back hurts.'),
+            ('How do I keep track of my best plank?', 'The Voltrepo app for Android has a plank challenge: it counts up while you hold, saves your best time and lets you dare a friend to beat it.'),
             ('How do I get to a longer plank?', 'Add 5 seconds per set when all three sets feel steady. Set 50, then 55, then 60.')]),
 }
 
@@ -96,6 +97,7 @@ LANGS = {
         ('A voice counts 3, 2, 1 and says the next exercise', 'Una voz en inglés cuenta 3, 2, 1 y dice el siguiente ejercicio'),
         ('Build routines with your own exercises, rounds and rests', 'Crea rutinas con tus ejercicios, rondas y descansos'),
         ('Keeps counting with the screen off', 'Sigue contando con la pantalla apagada'),
+        ('Plank challenge: save your best time and dare a friend', 'Reto de plancha: guarda tu mejor tiempo y reta a un amigo'),
         ('14 languages, no account', 'En español, sin cuenta'),
         ('Get it on Google Play', 'Descárgala en Google Play'),
         ('Free, supported by ads. Android only for now: on iPhone, add this page to your home screen.', 'Gratis, con anuncios. Por ahora solo para Android: en iPhone, añade esta página a la pantalla de inicio.'),
@@ -138,6 +140,7 @@ LANGS = {
         ('A voice counts 3, 2, 1 and says the next exercise', 'Uma voz em inglês conta 3, 2, 1 e diz o próximo exercício'),
         ('Build routines with your own exercises, rounds and rests', 'Monte treinos com seus exercícios, rodadas e descansos'),
         ('Keeps counting with the screen off', 'Continua contando com a tela desligada'),
+        ('Plank challenge: save your best time and dare a friend', 'Desafio da prancha: salve seu melhor tempo e desafie um amigo'),
         ('14 languages, no account', 'Em português, sem conta'),
         ('Get it on Google Play', 'Baixe no Google Play'),
         ('Free, supported by ads. Android only for now: on iPhone, add this page to your home screen.', 'Grátis, com anúncios. Por enquanto só para Android: no iPhone, adicione esta página à tela de início.'),
