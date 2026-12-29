@@ -42,6 +42,16 @@ PAGES = {
             ('Why does my plank shake?', 'Your muscles are getting tired and hold less smoothly. A little shaking is normal. Stop when your hips drop or your lower back hurts.'),
             ('How do I keep track of my best plank?', 'The Voltrepo app for Android has a plank challenge: it counts up while you hold, saves your best time and lets you dare a friend to beat it.'),
             ('How do I get to a longer plank?', 'Add 5 seconds per set when all three sets feel steady. Set 50, then 55, then 60.')]),
+    '30-day-plank-challenge': (
+        '30-Day Plank Challenge: Free Chart and Timer | Voltrepo',
+        'Free 30-day plank challenge with a built-in timer. From 20 seconds on day 1 to 2 minutes on day 29. Tick off your days, no sign-up.',
+        '30-day plank challenge', 'Day 1 is 20 seconds. Day 30 is your problem.', 20, 0, 1,
+        'Before you start', [
+            ('How does the challenge work?', 'One plank a day. The timer above is already set to your next day. Tick the day when you are done and come back tomorrow. This page remembers your days on this device.'),
+            ('How do I hold a good plank?', 'Elbows under your shoulders, body in one straight line, belly tight, and keep breathing. Stop when your hips drop or your lower back hurts.'),
+            ('What if I miss a day or cannot finish?', 'Do the same day again. Two shorter holds with a short break also count. Planks on your knees are a good way in.'),
+            ('Why does it stop at 2 minutes?', 'Holding longer mostly trains your patience. When 2 minutes feels fine, a harder plank does more than a longer one.'),
+            ('What happens on day 30?', 'No target: hold as long as you can. The Voltrepo app for Android counts up while you hold, saves your best time and lets you dare a friend to beat it.')]),
 }
 
 
@@ -49,6 +59,37 @@ def sub(text, pattern, new):
     out, n = re.subn(pattern, lambda _: new, text, flags=re.S)
     assert n == 1, (n, pattern)
     return out
+
+
+# Seconds per day of the 30-day challenge; 0 = rest day. Day 30 is a free hold in the app.
+DAYS = [20, 20, 25, 30, 30, 0, 35, 40, 45, 45, 50, 0, 55, 60, 60, 70, 70, 0, 75, 80, 85, 90, 90, 0, 95, 100, 105, 110, 120]
+CHALLENGE = '''  <section id="days">
+    <h2>Your 30 days</h2>
+    <p id="next" role="status"></p>
+    <div class="days">%s</div>
+  </section>
+''' % ''.join(f'<label><input type="checkbox" data-s="{s}"><b>Day {n}</b><span>{t}</span></label>' for n, s, t in
+              [(n, s, 'rest' if not s else f'{s} sec' if s < 60 else f'{s // 60}:{s % 60:02d}') for n, s in enumerate(DAYS, 1)] + [(30, 0, 'max hold')])
+CHALLENGE_CSS = '''.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:18px}
+.days label{position:relative;display:grid;gap:2px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer}
+.days input{width:20px;height:20px;accent-color:var(--done)}.days span{color:var(--dim);font-size:.9rem}
+.days label:has(:checked){border-color:var(--done)}.days label:has(:checked) b{color:var(--done)}
+</style>'''
+CHALLENGE_JS = '''<script>
+const days = [...document.querySelectorAll('.days input')];
+let ticked = [];
+try { ticked = JSON.parse(localStorage.getItem('plank30')) || []; } catch { /* no storage: the page still works for today */ }
+days.forEach((d, i) => { d.checked = !!ticked[i]; d.onchange = nextDay; });
+function nextDay() {
+  try { localStorage.setItem('plank30', JSON.stringify(days.map((d) => d.checked))); } catch { /* same */ }
+  const i = days.findIndex((d) => !d.checked), secs = i < 0 ? 0 : +days[i].dataset.s;
+  $('next').textContent = i < 0 ? 'All 30 days done. Your floor misses you already.'
+    : i === 29 ? 'Day 30: hold as long as you can.' : secs ? `Next: day ${i + 1}, ${clock(secs)}. The timer is set.` : `Next: day ${i + 1}, a rest day. Tick it and enjoy.`;
+  if (secs && !ticker && !elapsed) { inputs[0].value = secs; inputs[1].value = 0; inputs[2].value = 1; showSetup(); }
+}
+nextDay();
+</script>
+</body>'''
 
 
 src = open('index.html', encoding='utf-8').read()
@@ -69,6 +110,13 @@ for slug, (title, desc, h1, tagline, work, rest, rounds, heading, faq) in PAGES.
     body = ''.join(f'    <h3>{q}</h3>\n    <p>{a}</p>\n' for q, a in faq)
     page = sub(page, r'<section id="about">.*?</section>',
                f'<section id="about">\n    <h2>{heading}</h2>\n{body}    <p>{DOCTOR}</p>\n  </section>')
+    if 'plank' in slug:
+        page = sub(page, r'<img src="img/s2.jpg"(.*?)alt=".*?">',
+                   '<img src="img/s7.jpg" width="540" height="960" loading="lazy" alt="Voltrepo plank challenge showing a new record of 1:11">')
+    if slug == '30-day-plank-challenge':
+        page = sub(page, r'  <section class="app">', CHALLENGE + '\n  <section class="app">')
+        page = sub(page, r'</style>', CHALLENGE_CSS)
+        page = sub(page, r'</body>', CHALLENGE_JS)
     open(f'{slug}.html', 'w', encoding='utf-8').write(page)
 
 # Translated copies of index.html: every English text on the left must exist there, or the build stops.
