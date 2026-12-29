@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio da prancha 30 dias: tabela e cronômetro grátis | Voltrepo</title>
+<meta name="description" content="Desafio da prancha de 30 dias grátis e com cronômetro. De 20 segundos no dia 1 a 2 minutos no dia 29. Marque seus dias, sem cadastro.">
+<link rel="canonical" href="https://otmane-elb.github.io/voltrepo/desafio-prancha-30-dias.html">
+<link rel="alternate" hreflang="en" href="https://otmane-elb.github.io/voltrepo/30-day-plank-challenge.html">
+<link rel="alternate" hreflang="es" href="https://otmane-elb.github.io/voltrepo/reto-plancha-30-dias.html">
+<link rel="alternate" hreflang="pt-BR" href="https://otmane-elb.github.io/voltrepo/desafio-prancha-30-dias.html">
+<meta property="og:title" content="Desafio da prancha de 30 dias">
+<meta property="og:description" content="O dia 1 são 20 segundos. O dia 30 é problema seu.">
+<meta property="og:image" content="https://otmane-elb.github.io/voltrepo/img/share.jpg">
+<meta property="og:url" content="https://otmane-elb.github.io/voltrepo/desafio-prancha-30-dias.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070D">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+@font-face{font-family:Orbitron;src:url(fonts/Orbitron-ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/SpaceGrotesk-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/SpaceGrotesk-Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#06070D;--surface:#0F1220;--high:#181C30;--line:#262B48;--text:#F2F5FF;--dim:#A0A6C8;
+  --work:#00F0FF;--rest:#FF2BD6;--prepare:#FFC400;--done:#7CFF4F;--accent:var(--work)}
+body[data-phase=rest]{--accent:var(--rest)}body[data-phase=prepare]{--accent:var(--prepare)}body[data-phase=done]{--accent:var(--done)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:500 1rem/1.6 Grotesk,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+header.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1rem Orbitron,sans-serif;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:9px}
+a{color:var(--work)}
+.cta{display:inline-block;background:var(--work);color:#04222a;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
+.cta.small{padding:9px 14px;font-size:.9rem}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;text-align:center;text-wrap:balance;margin-top:14px}
+.sub{color:var(--dim);text-align:center;max-width:46ch;margin:10px auto 0}
+.timer{max-width:460px;margin:20px auto 0;text-align:center}
+.ring{position:relative;width:min(76vw,320px);margin:18px auto}
+.ring svg{display:block;width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke:var(--high)}
+.ring .bar{stroke:var(--accent);stroke-linecap:round}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#phase{font:800 1.05rem Orbitron,sans-serif;letter-spacing:.06em;color:var(--accent)}
+#count{font:800 clamp(3.6rem,20vw,5.4rem)/1 Orbitron,sans-serif;color:var(--accent)}
+#round{color:var(--dim);font-size:.95rem}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+#go{background:var(--accent);color:#06070D;border:0;border-radius:14px;font-weight:700;font-size:1.15rem;padding:14px 46px}
+#reset,.preset{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.preset[aria-pressed=true]{border-color:var(--work);color:var(--work)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.fields label{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;color:var(--dim);font-size:.85rem}
+.fields input{display:block;width:100%;background:none;border:0;color:var(--text);text-align:center;font:700 1.35rem Grotesk,sans-serif;padding:4px 0}
+#total{color:var(--dim);margin-top:12px;font-size:.95rem}
+:focus-visible{outline:3px solid var(--work);outline-offset:3px;border-radius:8px}
+section{padding-block:56px 0}
+h2{font-size:clamp(1.35rem,4.5vw,1.9rem);line-height:1.2;text-wrap:balance}
+h3{font-size:1.08rem;margin-top:22px}
+section p{color:var(--dim);max-width:62ch;margin-top:8px}
+.app{display:grid;gap:28px;align-items:center}
+.app ul{padding-left:1.1em;margin:14px 0 22px;color:var(--dim)}.app li{margin-top:6px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.shots img{width:190px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);flex:none}
+@media(min-width:860px){.app{grid-template-columns:1fr 1fr}.shots{overflow:visible;justify-content:flex-end}.shots img{width:31%}}
+
+.more{display:flex;flex-wrap:wrap;gap:8px 22px}.more a{padding:6px 0}
+footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding-block:24px 40px;color:var(--dim)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:18px}
+.days label{position:relative;display:grid;gap:2px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer}
+.days input{width:20px;height:20px;accent-color:var(--done)}.days span{color:var(--dim);font-size:.9rem}
+.days label:has(:checked){border-color:var(--done)}.days label:has(:checked) b{color:var(--done)}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="cronometro-tabata.html"><img src="img/icon.png" alt="">VOLTREPO</a>
+  <a class="cta small" data-spot="top" href="https://play.google.com/store/apps/details?id=com.voltrepo.app">Baixar o app</a>
+</header>
+<main class="wrap">
+  <h1>Desafio da prancha de 30 dias</h1>
+  <p class="sub">O dia 1 são 20 segundos. O dia 30 é problema seu.</p>
+
+  <div class="timer">
+    <div class="row" id="presets">
+      <button class="preset" data-w="20" data-r="10" data-n="8">Tabata</button>
+      <button class="preset" data-w="40" data-r="20" data-n="10">HIIT 40/20</button>
+      <button class="preset" data-w="60" data-r="0" data-n="15">A cada minuto</button>
+      <button class="preset" data-w="45" data-r="30" data-n="3">Prancha</button>
+      <button class="preset" data-w="180" data-r="60" data-n="12">Boxe</button>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="142"/><circle class="bar" id="bar" cx="150" cy="150" r="142" pathLength="1" stroke-dasharray="1 1"/></svg>
+      <div class="face"><div id="phase" role="status">PRONTO</div><div id="count" role="timer">20</div><div id="round">8 rodadas</div></div>
+    </div>
+    <div class="row"><button id="go">Iniciar</button><button id="reset" hidden>Reiniciar</button></div>
+    <div class="fields" id="fields">
+      <label>Exercício (s)<input id="work" type="number" inputmode="numeric" min="5" max="600" value="20"></label>
+      <label>Descanso (s)<input id="rest" type="number" inputmode="numeric" min="0" max="600" value="0"></label>
+      <label>Rodadas<input id="rounds" type="number" inputmode="numeric" min="1" max="50" value="1"></label>
+    </div>
+    <p id="total"></p>
+  </div>
+
+  <section id="days">
+    <h2>Seus 30 dias</h2>
+    <p id="next" role="status"></p>
+    <div class="days"><label><input type="checkbox" data-s="20"><b>Dia 1</b><span>20 s</span></label><label><input type="checkbox" data-s="20"><b>Dia 2</b><span>20 s</span></label><label><input type="checkbox" data-s="25"><b>Dia 3</b><span>25 s</span></label><label><input type="checkbox" data-s="30"><b>Dia 4</b><span>30 s</span></label><label><input type="checkbox" data-s="30"><b>Dia 5</b><span>30 s</span></label><label><input type="checkbox" data-s="0"><b>Dia 6</b><span>descanso</span></label><label><input type="checkbox" data-s="35"><b>Dia 7</b><span>35 s</span></label><label><input type="checkbox" data-s="40"><b>Dia 8</b><span>40 s</span></label><label><input type="checkbox" data-s="45"><b>Dia 9</b><span>45 s</span></label><label><input type="checkbox" data-s="45"><b>Dia 10</b><span>45 s</span></label><label><input type="checkbox" data-s="50"><b>Dia 11</b><span>50 s</span></label><label><input type="checkbox" data-s="0"><b>Dia 12</b><span>descanso</span></label><label><input type="checkbox" data-s="55"><b>Dia 13</b><span>55 s</span></label><label><input type="checkbox" data-s="60"><b>Dia 14</b><span>1:00</span></label><label><input type="checkbox" data-s="60"><b>Dia 15</b><span>1:00</span></label><label><input type="checkbox" data-s="70"><b>Dia 16</b><span>1:10</span></label><label><input type="checkbox" data-s="70"><b>Dia 17</b><span>1:10</span></label><label><input type="checkbox" data-s="0"><b>Dia 18</b><span>descanso</span></label><label><input type="checkbox" data-s="75"><b>Dia 19</b><span>1:15</span></label><label><input type="checkbox" data-s="80"><b>Dia 20</b><span>1:20</span></label><label><input type="checkbox" data-s="85"><b>Dia 21</b><span>1:25</span></label><label><input type="checkbox" data-s="90"><b>Dia 22</b><span>1:30</span></label><label><input type="checkbox" data-s="90"><b>Dia 23</b><span>1:30</span></label><label><input type="checkbox" data-s="0"><b>Dia 24</b><span>descanso</span></label><label><input type="checkbox" data-s="95"><b>Dia 25</b><span>1:35</span></label><label><input type="checkbox" data-s="100"><b>Dia 26</b><span>1:40</span></label><label><input type="checkbox" data-s="105"><b>Dia 27</b><span>1:45</span></label><label><input type="checkbox" data-s="110"><b>Dia 28</b><span>1:50</span></label><label><input type="checkbox" data-s="120"><b>Dia 29</b><span>2:00</span></label><label><input type="checkbox" data-s="0"><b>Dia 30</b><span>no máximo</span></label></div>
+  </section>
+
+  <section class="app">
+    <div>
+      <h2>Quer que ele diga os exercícios?</h2>
+      <p>Esta página conta. O app para Android orienta.</p>
+      <ul>
+        <li>Uma voz em inglês conta 3, 2, 1 e diz o próximo exercício</li>
+        <li>Monte treinos com seus exercícios, rodadas e descansos</li>
+        <li>Continua contando com a tela desligada</li>
+        <li>Desafio da prancha: salve seu melhor tempo e desafie um amigo</li>
+        <li>Em português, sem conta</li>
+      </ul>
+      <a class="cta" data-spot="middle" href="https://play.google.com/store/apps/details?id=com.voltrepo.app">Baixe no Google Play</a>
+      <p>Grátis, com anúncios. Por enquanto só para Android: no iPhone, adicione esta página à tela de início.</p>
+    </div>
+    <div class="shots">
+      <img src="img/s7.jpg" width="540" height="960" loading="lazy" alt="Desafio da prancha do Voltrepo com um novo recorde de 1:11">
+      <img src="img/s3.jpg" width="540" height="960" loading="lazy" alt="Voltrepo durante o descanso, com o próximo exercício">
+      <img src="img/s4.jpg" width="540" height="960" loading="lazy" alt="Editor de treinos do Voltrepo com exercícios, rodadas e descansos">
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Antes de começar</h2>
+    <h3>Como funciona o desafio?</h3>
+    <p>Uma prancha por dia. O cronômetro acima já está no seu próximo dia. Marque o dia quando terminar e volte amanhã. Esta página lembra seus dias neste aparelho.</p>
+    <h3>Como fazer uma boa prancha?</h3>
+    <p>Cotovelos embaixo dos ombros, corpo em linha reta, abdômen firme e sem prender a respiração. Pare se o quadril cair ou se a lombar doer.</p>
+    <h3>E se eu pular um dia ou não conseguir terminar?</h3>
+    <p>Repita o mesmo dia. Duas pranchas mais curtas com uma pausa também contam. Apoiar os joelhos é um bom jeito de começar.</p>
+    <h3>Por que para em 2 minutos?</h3>
+    <p>Aguentar mais treina principalmente a paciência. Quando 2 minutos ficarem fáceis, uma prancha mais difícil vale mais do que uma mais longa.</p>
+    <h3>O que acontece no dia 30?</h3>
+    <p>Sem meta: aguente o máximo que puder. O app Voltrepo para Android conta enquanto você aguenta, salva seu melhor tempo e deixa você desafiar um amigo a bater.</p>
+    <p>Está começando ou tem algum problema de saúde? Fale antes com um médico.</p>
+  </section>
+
+  <section>
+    <h2>Mais cronômetros grátis (em inglês)</h2>
+    <p class="more"><a href="./">Tabata timer</a> <a href="emom-timer.html">EMOM timer</a> <a href="boxing-round-timer.html">Boxing round timer</a> <a href="40-20-timer.html">40/20 timer</a> <a href="plank-timer.html">Plank timer</a> <a href="30-day-plank-challenge.html">30-day plank challenge</a> <a href="temporizador-tabata.html" lang="es">Temporizador Tabata</a> <a href="reto-plancha-30-dias.html" lang="es">Reto de plancha 30 días</a> <a href="cronometro-tabata.html" lang="pt-BR">Cronômetro Tabata</a> <a href="desafio-prancha-30-dias.html" lang="pt-BR">Desafio da prancha 30 dias</a></p>
+  </section>
+</main>
+<footer class="wrap">
+  <nav>
+    <a data-spot="bottom" href="https://play.google.com/store/apps/details?id=com.voltrepo.app">Google Play</a>
+    <a href="https://www.instagram.com/voltrepo/">Instagram</a>
+    <a href="https://www.tiktok.com/@voltrepo">TikTok</a>
+    <a href="https://www.youtube.com/@voltrepo">YouTube</a>
+  </nav>
+  <p>Voltrepo. One timer. Zero mercy.</p>
+</footer>
+<script src="timer.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const inputs = ['work', 'rest', 'rounds'].map($);
+const pageTitle = document.title;
+const face = (s) => (s > 99 ? clock(s) : s);
+let plan, startedAt = 0, elapsed = 0, ticker = 0, lastBeat = '', audio, lock;
+
+// Tag Play links with where the visitor came from (?s=tiktok), so installs can be counted per source.
+const source = (new URLSearchParams(location.search).get('s') || 'website').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || 'website';
+document.querySelectorAll('[data-spot]').forEach((a) => {
+  a.href += '&referrer=' + encodeURIComponent(`utm_source=${source}&utm_medium=site&utm_campaign=${a.dataset.spot}`);
+});
+
+function read() {
+  const [work, rest, rounds] = inputs.map((el) => Math.min(+el.max, Math.max(+el.min, Math.round(+el.value) || +el.min)));
+  return { work, rest, rounds };
+}
+function showSetup() {
+  const v = read();
+  plan = buildPlan(v);
+  document.body.dataset.phase = '';
+  $('phase').textContent = 'PRONTO';
+  $('count').textContent = face(v.work);
+  $('round').textContent = v.rounds === 1 ? '1 rodada' : `${v.rounds} rodadas`;
+  $('bar').style.strokeDashoffset = 0;
+  $('total').textContent = `Total ${clock(totalSecs(plan) - plan[0].secs)}, mais 10 segundos para se preparar`;
+  document.querySelectorAll('.preset').forEach((b) =>
+    b.setAttribute('aria-pressed', +b.dataset.w === v.work && +b.dataset.r === v.rest && +b.dataset.n === v.rounds));
+}
+function beep(freq, secs) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(.35, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + secs);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + secs);
+}
+function tick() {
+  const now = positionAt(plan, elapsed + (performance.now() - startedAt) / 1000);
+  if (now.kind === 'done') return finish();
+  const secs = Math.ceil(now.left), beat = now.i + ':' + secs;
+  $('bar').style.strokeDashoffset = 1 - now.left / now.secs;
+  if (beat === lastBeat) return;
+  const newPhase = lastBeat.split(':')[0] !== String(now.i);
+  lastBeat = beat;
+  if (newPhase) {
+    document.body.dataset.phase = now.kind;
+    $('phase').textContent = { prepare: 'PREPARE-SE', work: 'EXERCÍCIO', rest: 'DESCANSO' }[now.kind];
+    $('round').textContent = `Rodada ${now.round} de ${plan[plan.length - 1].round}`;
+    if (now.kind !== 'prepare') beep(now.kind === 'work' ? 1175 : 587, .5);
+  } else if (secs <= 3) beep(880, .12);
+  $('count').textContent = face(secs);
+  document.title = `${clock(secs)} ${$('phase').textContent.toLowerCase()} | Voltrepo`;
+}
+async function keepAwake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the timer still works, the screen may dim */ } }
+function start() {
+  audio ??= new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  if (!elapsed) { plan = buildPlan(read()); lastBeat = ''; }
+  startedAt = performance.now();
+  ticker = setInterval(tick, 100);
+  tick(); keepAwake();
+  $('go').textContent = 'Pausar'; $('reset').hidden = false; setupHidden(true);
+}
+const setupHidden = (on) => ['fields', 'presets', 'total'].forEach((id) => ($(id).hidden = on));
+function halt() { clearInterval(ticker); ticker = 0; lock?.release(); lock = null; }
+function pause() { elapsed += (performance.now() - startedAt) / 1000; halt(); $('go').textContent = 'Continuar'; }
+function openSetup(label) {
+  halt(); elapsed = 0;
+  $('go').textContent = label; $('reset').hidden = true; setupHidden(false);
+  document.title = pageTitle;
+}
+function finish() {
+  openSetup('De novo');
+  beep(1175, .2); setTimeout(() => beep(1568, .7), 220);
+  document.body.dataset.phase = 'done';
+  $('phase').textContent = 'FIM'; $('count').textContent = '0'; $('round').textContent = 'Agora pode deitar';
+  $('bar').style.strokeDashoffset = 0;
+}
+$('go').onclick = () => (ticker ? pause() : start());
+$('reset').onclick = () => { openSetup('Iniciar'); showSetup(); };
+$('presets').onclick = (e) => {
+  const b = e.target.closest('.preset'); if (!b) return;
+  [b.dataset.w, b.dataset.r, b.dataset.n].forEach((v, i) => (inputs[i].value = v));
+  showSetup();
+};
+inputs.forEach((el) => {
+  el.oninput = showSetup;
+  el.onchange = () => { const v = read(); el.value = v[el.id]; showSetup(); };
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ticker) keepAwake(); });
+showSetup();
+</script>
+<script>
+const days = [...document.querySelectorAll('.days input')];
+let ticked = [];
+try { ticked = JSON.parse(localStorage.getItem('plank30')) || []; } catch { /* no storage: the page still works for today */ }
+days.forEach((d, i) => { d.checked = !!ticked[i]; d.onchange = nextDay; });
+function nextDay() {
+  try { localStorage.setItem('plank30', JSON.stringify(days.map((d) => d.checked))); } catch { /* same */ }
+  const i = days.findIndex((d) => !d.checked), secs = i < 0 ? 0 : +days[i].dataset.s;
+  $('next').textContent = i < 0 ? '30 dias completos. O chão já está com saudade de você.'
+    : i === 29 ? 'Dia 30: aguente o máximo que puder.' : secs ? `Próximo: dia ${i + 1}, ${clock(secs)}. O cronômetro está pronto.` : `Próximo: dia ${i + 1}, descanso. Marque e aproveite.`;
+  if (secs && !ticker && !elapsed) { inputs[0].value = secs; inputs[1].value = 0; inputs[2].value = 1; showSetup(); }
+}
+nextDay();
+</script>
+</body>
+</html>

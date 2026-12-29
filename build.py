@@ -221,6 +221,76 @@ for lang, (slug, texts) in LANGS.items():
     page = page.replace('<a class="logo" href="./">', f'<a class="logo" href="{slug}.html">')
     open(f'{slug}.html', 'w', encoding='utf-8').write(page)
 
-urls = [BASE] + [f'{BASE}{s}.html' for s in [*PAGES, *(slug for slug, _ in LANGS.values())]]
+# Translated copies of the 30-day challenge. The timer and app texts come from LANGS above.
+CHALLENGES = {
+    'es': ('reto-plancha-30-dias', [
+        ('30-Day Plank Challenge: Free Chart and Timer | Voltrepo', 'Reto de plancha de 30 días: tabla y cronómetro gratis | Voltrepo'),
+        ('Free 30-day plank challenge with a built-in timer. From 20 seconds on day 1 to 2 minutes on day 29. Tick off your days, no sign-up.', 'Reto de plancha de 30 días gratis y con cronómetro. De 20 segundos el día 1 a 2 minutos el día 29. Marca tus días, sin registro.'),
+        ('30-day plank challenge', 'Reto de plancha de 30 días'),
+        ('Day 1 is 20 seconds. Day 30 is your problem.', 'El día 1 son 20 segundos. El día 30 es problema tuyo.'),
+        ('Your 30 days', 'Tus 30 días'), ('<b>Day ', '<b>Día '), ('<span>rest</span>', '<span>descanso</span>'), (' sec</span>', ' s</span>'), ('max hold', 'al máximo'),
+        ('All 30 days done. Your floor misses you already.', 'Los 30 días hechos. El suelo ya te echa de menos.'),
+        ('Day 30: hold as long as you can.', 'Día 30: aguanta todo lo que puedas.'),
+        ('Next: day ${i + 1}, ${clock(secs)}. The timer is set.', 'Siguiente: día ${i + 1}, ${clock(secs)}. El cronómetro está listo.'),
+        ('Next: day ${i + 1}, a rest day. Tick it and enjoy.', 'Siguiente: día ${i + 1}, descanso. Márcalo y disfruta.'),
+        ('Voltrepo plank challenge showing a new record of 1:11', 'Reto de plancha de Voltrepo con un nuevo récord de 1:11'),
+        ('Before you start', 'Antes de empezar'),
+        ('How does the challenge work?', '¿Cómo funciona el reto?'),
+        ('One plank a day. The timer above is already set to your next day. Tick the day when you are done and come back tomorrow. This page remembers your days on this device.', 'Una plancha al día. El cronómetro de arriba ya está puesto en tu próximo día. Marca el día al terminar y vuelve mañana. Esta página recuerda tus días en este dispositivo.'),
+        ('How do I hold a good plank?', '¿Cómo se hace bien una plancha?'),
+        ('Elbows under your shoulders, body in one straight line, belly tight, and keep breathing. Stop when your hips drop or your lower back hurts.', 'Codos debajo de los hombros, cuerpo en línea recta, abdomen apretado y sin dejar de respirar. Para si se te cae la cadera o te duele la zona lumbar.'),
+        ('What if I miss a day or cannot finish?', '¿Y si me salto un día o no llego?'),
+        ('Do the same day again. Two shorter holds with a short break also count. Planks on your knees are a good way in.', 'Repite el mismo día. También valen dos planchas más cortas con una pausa. Apoyar las rodillas es una buena forma de empezar.'),
+        ('Why does it stop at 2 minutes?', '¿Por qué acaba en 2 minutos?'),
+        ('Holding longer mostly trains your patience. When 2 minutes feels fine, a harder plank does more than a longer one.', 'Aguantar más entrena sobre todo la paciencia. Cuando 2 minutos te resulten cómodos, una plancha más difícil sirve más que una más larga.'),
+        ('What happens on day 30?', '¿Qué pasa el día 30?'),
+        ('No target: hold as long as you can. The Voltrepo app for Android counts up while you hold, saves your best time and lets you dare a friend to beat it.', 'Sin objetivo: aguanta todo lo que puedas. La app Voltrepo para Android cuenta mientras aguantas, guarda tu mejor tiempo y te deja retar a un amigo a superarlo.'),
+    ]),
+    'pt-BR': ('desafio-prancha-30-dias', [
+        ('30-Day Plank Challenge: Free Chart and Timer | Voltrepo', 'Desafio da prancha 30 dias: tabela e cronômetro grátis | Voltrepo'),
+        ('Free 30-day plank challenge with a built-in timer. From 20 seconds on day 1 to 2 minutes on day 29. Tick off your days, no sign-up.', 'Desafio da prancha de 30 dias grátis e com cronômetro. De 20 segundos no dia 1 a 2 minutos no dia 29. Marque seus dias, sem cadastro.'),
+        ('30-day plank challenge', 'Desafio da prancha de 30 dias'),
+        ('Day 1 is 20 seconds. Day 30 is your problem.', 'O dia 1 são 20 segundos. O dia 30 é problema seu.'),
+        ('Your 30 days', 'Seus 30 dias'), ('<b>Day ', '<b>Dia '), ('<span>rest</span>', '<span>descanso</span>'), (' sec</span>', ' s</span>'), ('max hold', 'no máximo'),
+        ('All 30 days done. Your floor misses you already.', '30 dias completos. O chão já está com saudade de você.'),
+        ('Day 30: hold as long as you can.', 'Dia 30: aguente o máximo que puder.'),
+        ('Next: day ${i + 1}, ${clock(secs)}. The timer is set.', 'Próximo: dia ${i + 1}, ${clock(secs)}. O cronômetro está pronto.'),
+        ('Next: day ${i + 1}, a rest day. Tick it and enjoy.', 'Próximo: dia ${i + 1}, descanso. Marque e aproveite.'),
+        ('Voltrepo plank challenge showing a new record of 1:11', 'Desafio da prancha do Voltrepo com um novo recorde de 1:11'),
+        ('Before you start', 'Antes de começar'),
+        ('How does the challenge work?', 'Como funciona o desafio?'),
+        ('One plank a day. The timer above is already set to your next day. Tick the day when you are done and come back tomorrow. This page remembers your days on this device.', 'Uma prancha por dia. O cronômetro acima já está no seu próximo dia. Marque o dia quando terminar e volte amanhã. Esta página lembra seus dias neste aparelho.'),
+        ('How do I hold a good plank?', 'Como fazer uma boa prancha?'),
+        ('Elbows under your shoulders, body in one straight line, belly tight, and keep breathing. Stop when your hips drop or your lower back hurts.', 'Cotovelos embaixo dos ombros, corpo em linha reta, abdômen firme e sem prender a respiração. Pare se o quadril cair ou se a lombar doer.'),
+        ('What if I miss a day or cannot finish?', 'E se eu pular um dia ou não conseguir terminar?'),
+        ('Do the same day again. Two shorter holds with a short break also count. Planks on your knees are a good way in.', 'Repita o mesmo dia. Duas pranchas mais curtas com uma pausa também contam. Apoiar os joelhos é um bom jeito de começar.'),
+        ('Why does it stop at 2 minutes?', 'Por que para em 2 minutos?'),
+        ('Holding longer mostly trains your patience. When 2 minutes feels fine, a harder plank does more than a longer one.', 'Aguentar mais treina principalmente a paciência. Quando 2 minutos ficarem fáceis, uma prancha mais difícil vale mais do que uma mais longa.'),
+        ('What happens on day 30?', 'O que acontece no dia 30?'),
+        ('No target: hold as long as you can. The Voltrepo app for Android counts up while you hold, saves your best time and lets you dare a friend to beat it.', 'Sem meta: aguente o máximo que puder. O app Voltrepo para Android conta enquanto você aguenta, salva seu melhor tempo e deixa você desafiar um amigo a bater.'),
+    ]),
+}
+EN = '30-day-plank-challenge'
+english = open(f'{EN}.html', encoding='utf-8').read()
+nav = re.search(r'<p class="more">.*?</p>', english).group(0)
+english = english.replace(nav, '<!--nav-->')
+versions = ''.join(f'\n<link rel="alternate" hreflang="{lang}" href="{BASE}{slug}.html">'
+                   for lang, slug in [('en', EN), *((lang, slug) for lang, (slug, _) in CHALLENGES.items())])
+for lang, slug, texts in [('en', EN, []), *((lang, slug, t) for lang, (slug, t) in CHALLENGES.items())]:
+    page = english
+    for old, new in texts:
+        assert old in page, (lang, old)
+        page = page.replace(old, new)
+    for old, new in (LANGS[lang][1] if texts else []):
+        page = page.replace(old, new)
+    page = page.replace('<!--nav-->', nav)
+    url = f'{BASE}{slug}.html'
+    page = sub(page, r'<link rel="canonical" href=".*?">', f'<link rel="canonical" href="{url}">' + versions)
+    page = sub(page, r'<meta property="og:url" content=".*?">', f'<meta property="og:url" content="{url}">')
+    if texts:
+        page = page.replace('<a class="logo" href="./">', f'<a class="logo" href="{LANGS[lang][0]}.html">')
+    open(f'{slug}.html', 'w', encoding='utf-8').write(page)
+
+urls = [BASE] + [f'{BASE}{s}.html' for s in [*PAGES, *(slug for slug, _ in LANGS.values()), *(slug for slug, _ in CHALLENGES.values())]]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
