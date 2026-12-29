@@ -67,12 +67,16 @@ CHALLENGE = '''  <section id="days">
     <h2>Your 30 days</h2>
     <p id="next" role="status"></p>
     <div class="days">%s</div>
+    <h3>No phone on the mat? Save the chart</h3>
+    <p>Print it, or make it your lock screen.</p>
+    <a class="chart" href="img/30-day-plank-challenge-chart.jpg" download><img src="img/30-day-plank-challenge-chart.jpg" width="1080" height="1350" loading="lazy" alt="30-day plank challenge chart, from 20 seconds on day 1 to 2 minutes on day 29"><span class="cta small">Save the chart</span></a>
   </section>
 ''' % ''.join(f'<label><input type="checkbox" data-s="{s}"><b>Day {n}</b><span>{t}</span></label>' for n, s, t in
               [(n, s, 'rest' if not s else f'{s} sec' if s < 60 else f'{s // 60}:{s % 60:02d}') for n, s in enumerate(DAYS, 1)] + [(30, 0, 'max hold')])
 CHALLENGE_CSS = '''.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:18px}
 .days label{position:relative;display:grid;gap:2px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer}
 .days input{width:20px;height:20px;accent-color:var(--done)}.days span{color:var(--dim);font-size:.9rem}
+.chart{display:inline-grid;gap:14px;justify-items:center;margin-top:12px;text-decoration:none}.chart img{width:min(100%,360px);height:auto;border-radius:14px;border:1px solid var(--line)}
 .days label:has(:checked){border-color:var(--done)}.days label:has(:checked) b{color:var(--done)}
 </style>'''
 CHALLENGE_JS = '''<script>
@@ -226,7 +230,6 @@ CHALLENGES = {
     'es': ('reto-plancha-30-dias', [
         ('30-Day Plank Challenge: Free Chart and Timer | Voltrepo', 'Reto de plancha de 30 días: tabla y cronómetro gratis | Voltrepo'),
         ('Free 30-day plank challenge with a built-in timer. From 20 seconds on day 1 to 2 minutes on day 29. Tick off your days, no sign-up.', 'Reto de plancha de 30 días gratis y con cronómetro. De 20 segundos el día 1 a 2 minutos el día 29. Marca tus días, sin registro.'),
-        ('30-day plank challenge', 'Reto de plancha de 30 días'),
         ('Day 1 is 20 seconds. Day 30 is your problem.', 'El día 1 son 20 segundos. El día 30 es problema tuyo.'),
         ('Your 30 days', 'Tus 30 días'), ('<b>Day ', '<b>Día '), ('<span>rest</span>', '<span>descanso</span>'), (' sec</span>', ' s</span>'), ('max hold', 'al máximo'),
         ('All 30 days done. Your floor misses you already.', 'Los 30 días hechos. El suelo ya te echa de menos.'),
@@ -235,6 +238,8 @@ CHALLENGES = {
         ('Next: day ${i + 1}, a rest day. Tick it and enjoy.', 'Siguiente: día ${i + 1}, descanso. Márcalo y disfruta.'),
         ('Voltrepo plank challenge showing a new record of 1:11', 'Reto de plancha de Voltrepo con un nuevo récord de 1:11'),
         ('Before you start', 'Antes de empezar'),
+        ('No phone on the mat? Save the chart', '¿Sin móvil en la esterilla? Guarda la tabla'), ('Print it, or make it your lock screen.', 'Imprímela o ponla como pantalla de bloqueo.'), ('>Save the chart<', '>Guardar la tabla<'),
+        ('30-day-plank-challenge-chart.jpg', 'reto-plancha-30-dias.jpg'), ('30-day plank challenge chart, from 20 seconds on day 1 to 2 minutes on day 29', 'Tabla del reto de plancha de 30 días, de 20 segundos el día 1 a 2 minutos el día 29'),
         ('How does the challenge work?', '¿Cómo funciona el reto?'),
         ('One plank a day. The timer above is already set to your next day. Tick the day when you are done and come back tomorrow. This page remembers your days on this device.', 'Una plancha al día. El cronómetro de arriba ya está puesto en tu próximo día. Marca el día al terminar y vuelve mañana. Esta página recuerda tus días en este dispositivo.'),
         ('How do I hold a good plank?', '¿Cómo se hace bien una plancha?'),
@@ -243,13 +248,13 @@ CHALLENGES = {
         ('Do the same day again. Two shorter holds with a short break also count. Planks on your knees are a good way in.', 'Repite el mismo día. También valen dos planchas más cortas con una pausa. Apoyar las rodillas es una buena forma de empezar.'),
         ('Why does it stop at 2 minutes?', '¿Por qué acaba en 2 minutos?'),
         ('Holding longer mostly trains your patience. When 2 minutes feels fine, a harder plank does more than a longer one.', 'Aguantar más entrena sobre todo la paciencia. Cuando 2 minutos te resulten cómodos, una plancha más difícil sirve más que una más larga.'),
+        ('30-day plank challenge', 'Reto de plancha de 30 días'),
         ('What happens on day 30?', '¿Qué pasa el día 30?'),
         ('No target: hold as long as you can. The Voltrepo app for Android counts up while you hold, saves your best time and lets you dare a friend to beat it.', 'Sin objetivo: aguanta todo lo que puedas. La app Voltrepo para Android cuenta mientras aguantas, guarda tu mejor tiempo y te deja retar a un amigo a superarlo.'),
     ]),
     'pt-BR': ('desafio-prancha-30-dias', [
         ('30-Day Plank Challenge: Free Chart and Timer | Voltrepo', 'Desafio da prancha 30 dias: tabela e cronômetro grátis | Voltrepo'),
         ('Free 30-day plank challenge with a built-in timer. From 20 seconds on day 1 to 2 minutes on day 29. Tick off your days, no sign-up.', 'Desafio da prancha de 30 dias grátis e com cronômetro. De 20 segundos no dia 1 a 2 minutos no dia 29. Marque seus dias, sem cadastro.'),
-        ('30-day plank challenge', 'Desafio da prancha de 30 dias'),
         ('Day 1 is 20 seconds. Day 30 is your problem.', 'O dia 1 são 20 segundos. O dia 30 é problema seu.'),
         ('Your 30 days', 'Seus 30 dias'), ('<b>Day ', '<b>Dia '), ('<span>rest</span>', '<span>descanso</span>'), (' sec</span>', ' s</span>'), ('max hold', 'no máximo'),
         ('All 30 days done. Your floor misses you already.', '30 dias completos. O chão já está com saudade de você.'),
@@ -258,6 +263,8 @@ CHALLENGES = {
         ('Next: day ${i + 1}, a rest day. Tick it and enjoy.', 'Próximo: dia ${i + 1}, descanso. Marque e aproveite.'),
         ('Voltrepo plank challenge showing a new record of 1:11', 'Desafio da prancha do Voltrepo com um novo recorde de 1:11'),
         ('Before you start', 'Antes de começar'),
+        ('No phone on the mat? Save the chart', 'Sem celular no tapete? Salve a tabela'), ('Print it, or make it your lock screen.', 'Imprima ou use como tela de bloqueio.'), ('>Save the chart<', '>Salvar a tabela<'),
+        ('30-day-plank-challenge-chart.jpg', 'desafio-prancha-30-dias.jpg'), ('30-day plank challenge chart, from 20 seconds on day 1 to 2 minutes on day 29', 'Tabela do desafio da prancha de 30 dias, de 20 segundos no dia 1 a 2 minutos no dia 29'),
         ('How does the challenge work?', 'Como funciona o desafio?'),
         ('One plank a day. The timer above is already set to your next day. Tick the day when you are done and come back tomorrow. This page remembers your days on this device.', 'Uma prancha por dia. O cronômetro acima já está no seu próximo dia. Marque o dia quando terminar e volte amanhã. Esta página lembra seus dias neste aparelho.'),
         ('How do I hold a good plank?', 'Como fazer uma boa prancha?'),
@@ -266,6 +273,7 @@ CHALLENGES = {
         ('Do the same day again. Two shorter holds with a short break also count. Planks on your knees are a good way in.', 'Repita o mesmo dia. Duas pranchas mais curtas com uma pausa também contam. Apoiar os joelhos é um bom jeito de começar.'),
         ('Why does it stop at 2 minutes?', 'Por que para em 2 minutos?'),
         ('Holding longer mostly trains your patience. When 2 minutes feels fine, a harder plank does more than a longer one.', 'Aguentar mais treina principalmente a paciência. Quando 2 minutos ficarem fáceis, uma prancha mais difícil vale mais do que uma mais longa.'),
+        ('30-day plank challenge', 'Desafio da prancha de 30 dias'),
         ('What happens on day 30?', 'O que acontece no dia 30?'),
         ('No target: hold as long as you can. The Voltrepo app for Android counts up while you hold, saves your best time and lets you dare a friend to beat it.', 'Sem meta: aguente o máximo que puder. O app Voltrepo para Android conta enquanto você aguenta, salva seu melhor tempo e deixa você desafiar um amigo a bater.'),
     ]),
