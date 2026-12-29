@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMOM Timer Online: Free Every Minute Timer | Voltrepo</title>
+<meta name="description" content="Free online EMOM timer. A new round starts every minute on the minute, with a big countdown and sound cues. Set 5 to 50 minutes. No sign-up.">
+<link rel="canonical" href="https://otmane-elb.github.io/voltrepo/emom-timer.html">
+<meta property="og:title" content="Free online EMOM timer">
+<meta property="og:description" content="Every minute, on the minute. It does not wait for you.">
+<meta property="og:image" content="https://otmane-elb.github.io/voltrepo/img/share.jpg">
+<meta property="og:url" content="https://otmane-elb.github.io/voltrepo/emom-timer.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070D">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+@font-face{font-family:Orbitron;src:url(fonts/Orbitron-ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/SpaceGrotesk-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/SpaceGrotesk-Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#06070D;--surface:#0F1220;--high:#181C30;--line:#262B48;--text:#F2F5FF;--dim:#A0A6C8;
+  --work:#00F0FF;--rest:#FF2BD6;--prepare:#FFC400;--done:#7CFF4F;--accent:var(--work)}
+body[data-phase=rest]{--accent:var(--rest)}body[data-phase=prepare]{--accent:var(--prepare)}body[data-phase=done]{--accent:var(--done)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:500 1rem/1.6 Grotesk,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+header.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1rem Orbitron,sans-serif;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:9px}
+a{color:var(--work)}
+.cta{display:inline-block;background:var(--work);color:#04222a;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
+.cta.small{padding:9px 14px;font-size:.9rem}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;text-align:center;text-wrap:balance;margin-top:14px}
+.sub{color:var(--dim);text-align:center;max-width:46ch;margin:10px auto 0}
+.timer{max-width:460px;margin:20px auto 0;text-align:center}
+.ring{position:relative;width:min(76vw,320px);margin:18px auto}
+.ring svg{display:block;width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke:var(--high)}
+.ring .bar{stroke:var(--accent);stroke-linecap:round}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#phase{font:800 1.05rem Orbitron,sans-serif;letter-spacing:.06em;color:var(--accent)}
+#count{font:800 clamp(3.6rem,20vw,5.4rem)/1 Orbitron,sans-serif;color:var(--accent)}
+#round{color:var(--dim);font-size:.95rem}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+#go{background:var(--accent);color:#06070D;border:0;border-radius:14px;font-weight:700;font-size:1.15rem;padding:14px 46px}
+#reset,.preset{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.preset[aria-pressed=true]{border-color:var(--work);color:var(--work)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.fields label{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;color:var(--dim);font-size:.85rem}
+.fields input{display:block;width:100%;background:none;border:0;color:var(--text);text-align:center;font:700 1.35rem Grotesk,sans-serif;padding:4px 0}
+#total{color:var(--dim);margin-top:12px;font-size:.95rem}
+:focus-visible{outline:3px solid var(--work);outline-offset:3px;border-radius:8px}
+section{padding-block:56px 0}
+h2{font-size:clamp(1.35rem,4.5vw,1.9rem);line-height:1.2;text-wrap:balance}
+h3{font-size:1.08rem;margin-top:22px}
+section p{color:var(--dim);max-width:62ch;margin-top:8px}
+.app{display:grid;gap:28px;align-items:center}
+.app ul{padding-left:1.1em;margin:14px 0 22px;color:var(--dim)}.app li{margin-top:6px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.shots img{width:190px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);flex:none}
+@media(min-width:860px){.app{grid-template-columns:1fr 1fr}.shots{overflow:visible;justify-content:flex-end}.shots img{width:31%}}
+
+.more{display:flex;flex-wrap:wrap;gap:8px 22px}.more a{padding:6px 0}
+footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding-block:24px 40px;color:var(--dim)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="./"><img src="img/icon.png" alt="">VOLTREPO</a>
+  <a class="cta small" data-spot="top" href="https://play.google.com/store/apps/details?id=com.voltrepo.app">Get the app</a>
+</header>
+<main class="wrap">
+  <h1>Free online EMOM timer</h1>
+  <p class="sub">Every minute, on the minute. It does not wait for you.</p>
+
+  <div class="timer">
+    <div class="row" id="presets">
+      <button class="preset" data-w="20" data-r="10" data-n="8">Tabata</button>
+      <button class="preset" data-w="40" data-r="20" data-n="10">HIIT 40/20</button>
+      <button class="preset" data-w="60" data-r="0" data-n="15">Every minute</button>
+      <button class="preset" data-w="45" data-r="30" data-n="3">Plank</button>
+      <button class="preset" data-w="180" data-r="60" data-n="12">Boxing</button>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="142"/><circle class="bar" id="bar" cx="150" cy="150" r="142" pathLength="1" stroke-dasharray="1 1"/></svg>
+      <div class="face"><div id="phase" role="status">READY</div><div id="count" role="timer">20</div><div id="round">8 rounds</div></div>
+    </div>
+    <div class="row"><button id="go">Start</button><button id="reset" hidden>Reset</button></div>
+    <div class="fields" id="fields">
+      <label>Work (sec)<input id="work" type="number" inputmode="numeric" min="5" max="600" value="60"></label>
+      <label>Rest (sec)<input id="rest" type="number" inputmode="numeric" min="0" max="600" value="0"></label>
+      <label>Rounds<input id="rounds" type="number" inputmode="numeric" min="1" max="50" value="15"></label>
+    </div>
+    <p id="total"></p>
+  </div>
+
+  <section class="app">
+    <div>
+      <h2>Want it to call out the exercises?</h2>
+      <p>This page counts. The Android app coaches.</p>
+      <ul>
+        <li>A voice counts 3, 2, 1 and says the next exercise</li>
+        <li>Build routines with your own exercises, rounds and rests</li>
+        <li>Keeps counting with the screen off</li>
+        <li>14 languages, no account</li>
+      </ul>
+      <a class="cta" data-spot="middle" href="https://play.google.com/store/apps/details?id=com.voltrepo.app">Get it on Google Play</a>
+      <p>Free, supported by ads. Android only for now: on iPhone, add this page to your home screen.</p>
+    </div>
+    <div class="shots">
+      <img src="img/s2.jpg" width="540" height="960" loading="lazy" alt="Voltrepo counting down air squats with a large ring">
+      <img src="img/s3.jpg" width="540" height="960" loading="lazy" alt="Voltrepo showing a rest period and the next exercise">
+      <img src="img/s4.jpg" width="540" height="960" loading="lazy" alt="Voltrepo routine editor with exercises, rounds and rest times">
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>EMOM, quickly explained</h2>
+    <h3>What does EMOM mean?</h3>
+    <p>Every Minute On the Minute. You start a set when the minute starts, and whatever time is left is your rest. Work faster, rest longer.</p>
+    <h3>How many reps should I do?</h3>
+    <p>Pick a number you can finish in 30 to 40 seconds. If you have less than 15 seconds of rest in the first five minutes, do fewer reps.</p>
+    <h3>A simple 15-minute EMOM</h3>
+    <p>Minute 1: 10 squats. Minute 2: 8 push-ups. Minute 3: 6 burpees. Repeat five times.</p>
+    <h3>Can the minute be longer?</h3>
+    <p>Yes. Set work to 90 for a round every minute and a half, or to 120 for every two minutes. Keep rest at 0.</p>
+    <p>New to hard exercise, or have a health condition? Ask a doctor first.</p>
+  </section>
+
+  <section>
+    <h2>More free timers</h2>
+    <p class="more"><a href="./">Tabata timer</a> <a href="emom-timer.html">EMOM timer</a> <a href="boxing-round-timer.html">Boxing round timer</a> <a href="40-20-timer.html">40/20 timer</a> <a href="plank-timer.html">Plank timer</a></p>
+  </section>
+</main>
+<footer class="wrap">
+  <nav>
+    <a data-spot="bottom" href="https://play.google.com/store/apps/details?id=com.voltrepo.app">Google Play</a>
+    <a href="https://www.instagram.com/voltrepo/">Instagram</a>
+    <a href="https://www.tiktok.com/@voltrepo">TikTok</a>
+    <a href="https://www.youtube.com/@voltrepo">YouTube</a>
+  </nav>
+  <p>Voltrepo. One timer. Zero mercy.</p>
+</footer>
+<script src="timer.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const inputs = ['work', 'rest', 'rounds'].map($);
+const pageTitle = document.title;
+const face = (s) => (s > 99 ? clock(s) : s);
+let plan, startedAt = 0, elapsed = 0, ticker = 0, lastBeat = '', audio, lock;
+
+// Tag Play links with where the visitor came from (?s=tiktok), so installs can be counted per source.
+const source = (new URLSearchParams(location.search).get('s') || 'website').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || 'website';
+document.querySelectorAll('[data-spot]').forEach((a) => {
+  a.href += '&referrer=' + encodeURIComponent(`utm_source=${source}&utm_medium=site&utm_campaign=${a.dataset.spot}`);
+});
+
+function read() {
+  const [work, rest, rounds] = inputs.map((el) => Math.min(+el.max, Math.max(+el.min, Math.round(+el.value) || +el.min)));
+  return { work, rest, rounds };
+}
+function showSetup() {
+  const v = read();
+  plan = buildPlan(v);
+  document.body.dataset.phase = '';
+  $('phase').textContent = 'READY';
+  $('count').textContent = face(v.work);
+  $('round').textContent = v.rounds === 1 ? '1 round' : `${v.rounds} rounds`;
+  $('bar').style.strokeDashoffset = 0;
+  $('total').textContent = `Total ${clock(totalSecs(plan) - plan[0].secs)}, plus 10 seconds to get ready`;
+  document.querySelectorAll('.preset').forEach((b) =>
+    b.setAttribute('aria-pressed', +b.dataset.w === v.work && +b.dataset.r === v.rest && +b.dataset.n === v.rounds));
+}
+function beep(freq, secs) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(.35, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + secs);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + secs);
+}
+function tick() {
+  const now = positionAt(plan, elapsed + (performance.now() - startedAt) / 1000);
+  if (now.kind === 'done') return finish();
+  const secs = Math.ceil(now.left), beat = now.i + ':' + secs;
+  $('bar').style.strokeDashoffset = 1 - now.left / now.secs;
+  if (beat === lastBeat) return;
+  const newPhase = lastBeat.split(':')[0] !== String(now.i);
+  lastBeat = beat;
+  if (newPhase) {
+    document.body.dataset.phase = now.kind;
+    $('phase').textContent = { prepare: 'GET READY', work: 'WORK', rest: 'REST' }[now.kind];
+    $('round').textContent = `Round ${now.round} of ${plan[plan.length - 1].round}`;
+    if (now.kind !== 'prepare') beep(now.kind === 'work' ? 1175 : 587, .5);
+  } else if (secs <= 3) beep(880, .12);
+  $('count').textContent = face(secs);
+  document.title = `${clock(secs)} ${$('phase').textContent.toLowerCase()} | Voltrepo`;
+}
+async function keepAwake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the timer still works, the screen may dim */ } }
+function start() {
+  audio ??= new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  if (!elapsed) { plan = buildPlan(read()); lastBeat = ''; }
+  startedAt = performance.now();
+  ticker = setInterval(tick, 100);
+  tick(); keepAwake();
+  $('go').textContent = 'Pause'; $('reset').hidden = false; setupHidden(true);
+}
+const setupHidden = (on) => ['fields', 'presets', 'total'].forEach((id) => ($(id).hidden = on));
+function halt() { clearInterval(ticker); ticker = 0; lock?.release(); lock = null; }
+function pause() { elapsed += (performance.now() - startedAt) / 1000; halt(); $('go').textContent = 'Resume'; }
+function openSetup(label) {
+  halt(); elapsed = 0;
+  $('go').textContent = label; $('reset').hidden = true; setupHidden(false);
+  document.title = pageTitle;
+}
+function finish() {
+  openSetup('Again');
+  beep(1175, .2); setTimeout(() => beep(1568, .7), 220);
+  document.body.dataset.phase = 'done';
+  $('phase').textContent = 'DONE'; $('count').textContent = '0'; $('round').textContent = 'You can lie down now';
+  $('bar').style.strokeDashoffset = 0;
+}
+$('go').onclick = () => (ticker ? pause() : start());
+$('reset').onclick = () => { openSetup('Start'); showSetup(); };
+$('presets').onclick = (e) => {
+  const b = e.target.closest('.preset'); if (!b) return;
+  [b.dataset.w, b.dataset.r, b.dataset.n].forEach((v, i) => (inputs[i].value = v));
+  showSetup();
+};
+inputs.forEach((el) => {
+  el.oninput = showSetup;
+  el.onchange = () => { const v = read(); el.value = v[el.id]; showSetup(); };
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ticker) keepAwake(); });
+showSetup();
+</script>
+</body>
+</html>

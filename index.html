@@ -61,6 +61,8 @@ section p{color:var(--dim);max-width:62ch;margin-top:8px}
 .shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
 .shots img{width:190px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);flex:none}
 @media(min-width:860px){.app{grid-template-columns:1fr 1fr}.shots{overflow:visible;justify-content:flex-end}.shots img{width:31%}}
+
+.more{display:flex;flex-wrap:wrap;gap:8px 22px}.more a{padding:6px 0}
 footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding-block:24px 40px;color:var(--dim)}
 footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
 </style>
@@ -80,6 +82,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
       <button class="preset" data-w="40" data-r="20" data-n="10">HIIT 40/20</button>
       <button class="preset" data-w="60" data-r="0" data-n="15">Every minute</button>
       <button class="preset" data-w="45" data-r="30" data-n="3">Plank</button>
+      <button class="preset" data-w="180" data-r="60" data-n="12">Boxing</button>
     </div>
     <div class="ring">
       <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="142"/><circle class="bar" id="bar" cx="150" cy="150" r="142" pathLength="1" stroke-dasharray="1 1"/></svg>
@@ -114,7 +117,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
     </div>
   </section>
 
-  <section>
+  <section id="about">
     <h2>Interval training, quickly explained</h2>
     <h3>What is a Tabata?</h3>
     <p>20 seconds of all-out work, 10 seconds of rest, 8 rounds. It is named after Dr Izumi Tabata, who studied it in Japan in 1996. It takes about 4 minutes and it is meant to be very hard.</p>
@@ -125,6 +128,11 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
     <h3>What does "every minute" mean?</h3>
     <p>Start a set at the top of each minute and rest for whatever is left. Try one burpee in minute one, two in minute two, and see which minute drops you.</p>
     <p>New to hard exercise, or have a health condition? Ask a doctor first.</p>
+  </section>
+
+  <section>
+    <h2>More free timers</h2>
+    <p class="more"><a href="./">Tabata timer</a> <a href="emom-timer.html">EMOM timer</a> <a href="boxing-round-timer.html">Boxing round timer</a> <a href="40-20-timer.html">40/20 timer</a> <a href="plank-timer.html">Plank timer</a></p>
   </section>
 </main>
 <footer class="wrap">
@@ -140,6 +148,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
 <script>
 const $ = (id) => document.getElementById(id);
 const inputs = ['work', 'rest', 'rounds'].map($);
+const pageTitle = document.title;
+const face = (s) => (s > 99 ? clock(s) : s);
 let plan, startedAt = 0, elapsed = 0, ticker = 0, lastBeat = '', audio, lock;
 
 // Tag Play links with where the visitor came from (?s=tiktok), so installs can be counted per source.
@@ -157,7 +167,7 @@ function showSetup() {
   plan = buildPlan(v);
   document.body.dataset.phase = '';
   $('phase').textContent = 'READY';
-  $('count').textContent = v.work;
+  $('count').textContent = face(v.work);
   $('round').textContent = v.rounds === 1 ? '1 round' : `${v.rounds} rounds`;
   $('bar').style.strokeDashoffset = 0;
   $('total').textContent = `Total ${clock(totalSecs(plan) - plan[0].secs)}, plus 10 seconds to get ready`;
@@ -187,7 +197,7 @@ function tick() {
     $('round').textContent = `Round ${now.round} of ${plan[plan.length - 1].round}`;
     if (now.kind !== 'prepare') beep(now.kind === 'work' ? 1175 : 587, .5);
   } else if (secs <= 3) beep(880, .12);
-  $('count').textContent = secs;
+  $('count').textContent = face(secs);
   document.title = `${clock(secs)} ${$('phase').textContent.toLowerCase()} | Voltrepo`;
 }
 async function keepAwake() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the timer still works, the screen may dim */ } }
@@ -206,7 +216,7 @@ function pause() { elapsed += (performance.now() - startedAt) / 1000; halt(); $(
 function openSetup(label) {
   halt(); elapsed = 0;
   $('go').textContent = label; $('reset').hidden = true; setupHidden(false);
-  document.title = 'Tabata Timer Online: Free HIIT Interval Timer | Voltrepo';
+  document.title = pageTitle;
 }
 function finish() {
   openSetup('Again');
