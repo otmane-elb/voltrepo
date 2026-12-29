@@ -1,0 +1,14 @@
+const assert = require('assert');
+const { buildPlan, positionAt, totalSecs, clock } = require('./timer.js');
+const tabata = buildPlan({ work: 20, rest: 10, rounds: 8 });
+assert.equal(totalSecs(tabata), 10 + 8 * 20 + 7 * 10);
+assert.equal(positionAt(tabata, 0).kind, 'prepare');
+assert.deepEqual([positionAt(tabata, 10).kind, positionAt(tabata, 10).left], ['work', 20]);
+assert.equal(positionAt(tabata, 30).kind, 'rest');
+assert.equal(positionAt(tabata, 40).round, 2);
+assert.equal(positionAt(tabata, 239.9).round, 8);
+assert.equal(positionAt(tabata, 240).kind, 'done');
+const emom = buildPlan({ work: 60, rest: 0, rounds: 15 });
+assert.ok(emom.every((p) => p.kind !== 'rest'));
+assert.equal(clock(230), '3:50');
+console.log('ok');
