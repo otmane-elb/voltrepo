@@ -136,7 +136,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
 
   <section>
     <h2>Mais cronômetros grátis (em inglês)</h2>
-    <p class="more"><a href="./">Tabata timer</a> <a href="emom-timer.html">EMOM timer</a> <a href="boxing-round-timer.html">Boxing round timer</a> <a href="40-20-timer.html">40/20 timer</a> <a href="plank-timer.html">Plank timer</a> <a href="30-day-plank-challenge.html">30-day plank challenge</a> <a href="temporizador-tabata.html" lang="es">Temporizador Tabata</a> <a href="reto-plancha-30-dias.html" lang="es">Reto de plancha 30 días</a> <a href="cronometro-tabata.html" lang="pt-BR">Cronômetro Tabata</a> <a href="desafio-prancha-30-dias.html" lang="pt-BR">Desafio da prancha 30 dias</a></p>
+    <p class="more"><a href="./">Tabata timer</a> <a href="4-minute-tabata-workout.html">4-minute Tabata workout</a> <a href="emom-timer.html">EMOM timer</a> <a href="boxing-round-timer.html">Boxing round timer</a> <a href="40-20-timer.html">40/20 timer</a> <a href="plank-timer.html">Plank timer</a> <a href="30-day-plank-challenge.html">30-day plank challenge</a> <a href="temporizador-tabata.html" lang="es">Temporizador Tabata</a> <a href="reto-plancha-30-dias.html" lang="es">Reto de plancha 30 días</a> <a href="cronometro-tabata.html" lang="pt-BR">Cronômetro Tabata</a> <a href="desafio-prancha-30-dias.html" lang="pt-BR">Desafio da prancha 30 dias</a></p>
   </section>
 </main>
 <footer class="wrap">
@@ -153,6 +153,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
 const $ = (id) => document.getElementById(id);
 const inputs = ['work', 'rest', 'rounds'].map($);
 const pageTitle = document.title;
+const moves = [...document.querySelectorAll('[data-move]')].map((el) => el.dataset.move);  // only on workout pages
 const face = (s) => (s > 99 ? clock(s) : s);
 let plan, startedAt = 0, elapsed = 0, ticker = 0, lastBeat = '', audio, lock;
 
@@ -199,6 +200,8 @@ function tick() {
     document.body.dataset.phase = now.kind;
     $('phase').textContent = { prepare: 'PREPARE-SE', work: 'EXERCÍCIO', rest: 'DESCANSO' }[now.kind];
     $('round').textContent = `Rodada ${now.round} de ${plan[plan.length - 1].round}`;
+    const move = moves[(now.kind === 'rest' ? now.round : now.round - 1) % moves.length];
+    if (move) $('round').textContent = now.kind === 'work' ? `${move}, ${now.round} of ${plan[plan.length - 1].round}` : `Next: ${move}`;
     if (now.kind !== 'prepare') beep(now.kind === 'work' ? 1175 : 587, .5);
   } else if (secs <= 3) beep(880, .12);
   $('count').textContent = face(secs);

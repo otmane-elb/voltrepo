@@ -5,6 +5,16 @@ BASE = 'https://otmane-elb.github.io/voltrepo/'
 DOCTOR = 'New to hard exercise, or have a health condition? Ask a doctor first.'
 # slug: (title, description, h1, subtitle, work, rest, rounds, heading, [(question, answer)])
 PAGES = {
+    '4-minute-tabata-workout': (
+        '4-Minute Tabata Workout at Home, No Equipment + Timer | Voltrepo',
+        'A 4-minute Tabata workout with no equipment: 4 moves, twice, 20 seconds on and 10 off. The timer names every move. Easier versions included.',
+        '4-minute Tabata workout, no equipment', 'Four moves, twice. Press start and the timer tells you what comes next.', 20, 10, 8,
+        'Before you press start', [
+            ('How does it work?', 'Work for 20 seconds, rest for 10, eight times. You go through the four moves once, then once more. It takes 3 minutes and 50 seconds, because nobody needs a rest after the last one.'),
+            ('Is it too hard for a beginner?', 'Not with the easier versions above. Nobody is counting how many you do, so go at the speed you can keep for 20 seconds. Warm up for a few minutes first: walk on the spot, circle your arms, do some slow squats.'),
+            ('Are 4 minutes enough?', 'It is a good start on a day when you would otherwise do nothing. It does not replace a whole week of moving. When it gets easy, rest for two minutes and do it again.'),
+            ('Can I do it every day?', 'Give your legs a day off after a hard one, above all in the first weeks. Three days a week that you keep beat seven that you quit.'),
+            ('What if my neighbours live below me?', 'Do all four easier versions. None of them has a jump.')]),
     'emom-timer': (
         'EMOM Timer Online: Free Every Minute Timer | Voltrepo',
         'Free online EMOM timer. A new round starts every minute on the minute, with a big countdown and sound cues. Set 5 to 50 minutes. No sign-up.',
@@ -73,6 +83,18 @@ CHALLENGE = '''  <section id="days">
   </section>
 ''' % ''.join(f'<label><input type="checkbox" data-s="{s}"><b>Day {n}</b><span>{t}</span></label>' for n, s, t in
               [(n, s, 'rest' if not s else f'{s} sec' if s < 60 else f'{s // 60}:{s % 60:02d}') for n, s in enumerate(DAYS, 1)] + [(30, 0, 'max hold')])
+WORKOUT = '''  <section>
+    <h2>The four moves</h2>
+    <h3 data-move="Burpees">1. Burpees</h3>
+    <p>Hands down, legs back, legs in, jump up. Land soft and bend your knees. Easier: step back one foot at a time and stand up without the jump.</p>
+    <h3 data-move="Jump squats">2. Jump squats</h3>
+    <p>Sit back as if there were a chair, then jump. Keep your knees over your toes. Easier: normal squats.</p>
+    <h3 data-move="High knees">3. High knees</h3>
+    <p>Run on the spot, knees up to your hips. Stand tall and stay light. Easier: march.</p>
+    <h3 data-move="Mountain climbers">4. Mountain climbers</h3>
+    <p>Hands under your shoulders, hips low, pull one knee in after the other. Easier: step, do not run.</p>
+  </section>
+'''
 CHALLENGE_CSS = '''.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:18px}
 .days label{position:relative;display:grid;gap:2px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer}
 .days input{width:20px;height:20px;accent-color:var(--done)}.days span{color:var(--dim);font-size:.9rem}
@@ -121,6 +143,8 @@ for slug, (title, desc, h1, tagline, work, rest, rounds, heading, faq) in PAGES.
         page = sub(page, r'  <section class="app">', CHALLENGE + '\n  <section class="app">')
         page = sub(page, r'</style>', CHALLENGE_CSS)
         page = sub(page, r'</body>', CHALLENGE_JS)
+    if slug == '4-minute-tabata-workout':
+        page = sub(page, r'  <section class="app">', WORKOUT + '\n  <section class="app">')
     open(f'{slug}.html', 'w', encoding='utf-8').write(page)
 
 # Translated copies of index.html: every English text on the left must exist there, or the build stops.
