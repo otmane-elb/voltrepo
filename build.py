@@ -84,6 +84,11 @@ CHALLENGE = '''  <section id="days">
 ''' % ''.join(f'<label><input type="checkbox" data-s="{s}"><b>Day {n}</b><span>{t}</span></label>' for n, s, t in
               [(n, s, 'rest' if not s else f'{s} sec' if s < 60 else f'{s // 60}:{s % 60:02d}') for n, s in enumerate(DAYS, 1)] + [(30, 0, 'max hold')])
 WORKOUT = '''  <section>
+    <h2>Do it with the video</h2>
+    <p>All 8 rounds with a big clock and a voice that says what comes next. 4 minutes 20 in total.</p>
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/19hnESNzogM" title="4 Minute Tabata Workout at Home" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </section>
+  <section>
     <h2>The four moves</h2>
     <h3 data-move="Burpees">1. Burpees</h3>
     <p>Hands down, legs back, legs in, jump up. Land soft and bend your knees. Easier: step back one foot at a time and stand up without the jump.</p>
@@ -145,6 +150,7 @@ for slug, (title, desc, h1, tagline, work, rest, rounds, heading, faq) in PAGES.
         page = sub(page, r'</body>', CHALLENGE_JS)
     if slug == '4-minute-tabata-workout':
         page = sub(page, r'  <section class="app">', WORKOUT + '\n  <section class="app">')
+        page = sub(page, r'</style>', '.video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;height:auto;margin-top:18px;border:0;border-radius:14px}\n</style>')
     open(f'{slug}.html', 'w', encoding='utf-8').write(page)
 
 # Translated copies of index.html: every English text on the left must exist there, or the build stops.
